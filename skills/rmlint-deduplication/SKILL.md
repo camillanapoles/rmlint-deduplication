@@ -1,6 +1,7 @@
 ---
 name: rmlint-deduplication
 description: Use when asked to find or remove duplicate files or directories, reclaim disk space, deduplicate a folder, hardlink or reflink identical copies, or when rmlint is mentioned. Also use before deleting or replacing files that may share identical bytes (copies, `.bak`/`.txt` twins, duplicate folder trees).
+license: MIT
 ---
 
 # rmlint Deduplication

@@ -51,9 +51,32 @@ O instalador só precisa de `sh` POSIX (funciona com `sh`, `bash`, `zsh`), `cp`,
 
 ## Instalação
 
-### One-liner universal (recomendado)
+### GitHub CLI (recomendado)
 
-Instala em `~/.agents/skills/rmlint-deduplication` (caminho compartilhado entre vários agentes):
+Requer o GitHub CLI com o comando preview `skill` (`gh skill`, testado com `gh 2.108+`):
+
+```sh
+# Escopo user — disponível em todos os projetos (caminho universal: ~/.agents/skills)
+gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent universal --scope user
+
+# Ou escolha um agente específico
+gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent claude-code --scope user
+gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent opencode --scope user
+
+# Escopo project — dentro do repositório git atual (agente padrão: github-copilot)
+gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent claude-code --scope project
+
+# Fixar release, visualizar, atualizar
+gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication@v1.0.1 --agent universal --scope user
+gh skill preview camillanapoles/rmlint-deduplication rmlint-deduplication
+gh skill update --all
+```
+
+O `gh skill install` resolve a release/tag mais recente, copia a pasta da skill de `skills/rmlint-deduplication/` e injeta metadados de origem para o `gh skill update`. O repositório é descoberto pela convenção `skills/*/SKILL.md` e pelo tópico `agent-skills`. Veja `gh skill install --help` para todos os `--agent` suportados e `--dir` para caminhos customizados.
+
+### Instalador alternativo (multi-agente em um comando, sem `gh`)
+
+Nosso instalador POSIX (`sh`/`bash`/`zsh`) continua disponível para ambientes sem `gh`, para instalar em vários agentes de uma vez e para checkouts locais. Instala em `~/.agents/skills/rmlint-deduplication` por padrão:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/camillanapoles/rmlint-deduplication/main/install.sh | sh

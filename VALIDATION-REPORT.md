@@ -72,11 +72,19 @@ A suíte cria fixtures temporários (removidos ao final) e exercita a skill de p
 - O caminho de **sucesso** de reflink não pôde ser executado (fs sem suporte); foi testado o no-op (0 comandos emitidos + rejeição pelo verificador).
 - O restante (delete real, `-D`, modos A/B/C/D, interativo, `-p`, preview, JSON, git pré/pós, rollback e pós-limpeza `mv -vn`) foi executado ao vivo.
 
-## Publicação e instalador universal
+## Publicação e instalação universal
 
-- **Repositório público:** <https://github.com/camillanapoles/rmlint-deduplication> (branch `main`, tópicos `agent-skills`, `rmlint`, `deduplication`, `claude-skills`, `codex-skills`, `opencode-skills`, `ai-agents`).
-- **Layout Agent Skills:** `skills/rmlint-deduplication/SKILL.md` (+ `references/`, `scripts/`, `agents/`), compatível com `skillshare`, cópia manual e instalador próprio.
-- **Instalação universal (sh/bash/zsh):**
+- **Repositório público:** <https://github.com/camillanapoles/rmlint-deduplication> (branch `main`, tópicos `agent-skills`, `rmlint`, `deduplication`, `claude-skills`, `codex-skills`, `opencode-skills`, `ai-agents`; releases `v1.0.0` e `v1.0.1`).
+- **Layout Agent Skills:** `skills/rmlint-deduplication/SKILL.md` (+ `references/`, `scripts/`, `agents/`), com `license: MIT` no frontmatter; compatível com `gh skill`, `skillshare`, cópia manual e instalador próprio.
+- **GitHub CLI (`gh skill`, método principal, preview):**
+  ```sh
+  gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent universal --scope user
+  gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent claude-code --scope project
+  gh skill preview camillanapoles/rmlint-deduplication rmlint-deduplication
+  gh skill update --all
+  ```
+  Validado com `gh 2.108`: `gh skill publish --dry-run` passou sem avisos de frontmatter (só o aviso opcional de proteção de tags); `gh skill preview` renderizou a árvore; `--agent universal --scope user` instalou em `~/.agents/skills/rmlint-deduplication`; `--agent claude-code --scope project` instalou em `.claude/skills/rmlint-deduplication`; `--dir` funcionou; metadados `metadata.github-*` foram injetados; `gh skill list` reconheceu a skill instalada; o comando resolve a release/tag mais recente do repositório.
+- **Instalador próprio (fallback multi-agente, sh/bash/zsh):**
   ```sh
   curl -fsSL https://raw.githubusercontent.com/camillanapoles/rmlint-deduplication/main/install.sh | sh
   ```
@@ -88,6 +96,7 @@ A suíte cria fixtures temporários (removidos ao final) e exercita a skill de p
 ## Como reinstalar/executar
 
 - Repositório público: <https://github.com/camillanapoles/rmlint-deduplication>
-- Instalação local (checkout): `./install.sh` (ou `./install.sh --target claude,opencode`)
-- Remoto: `curl -fsSL https://raw.githubusercontent.com/camillanapoles/rmlint-deduplication/main/install.sh | sh`
+- GitHub CLI: `gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent universal --scope user`
+- Checkout local: `./install.sh` (ou `./install.sh --target claude,opencode`)
+- Fallback remoto sem `gh`: `curl -fsSL https://raw.githubusercontent.com/camillanapoles/rmlint-deduplication/main/install.sh | sh`
 - Testes locais: `bash tests/run-tests.sh` e `bash tests/test-install.sh`

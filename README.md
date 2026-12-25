@@ -51,9 +51,32 @@ The installer itself only needs POSIX `sh` (works with `sh`, `bash`, `zsh`), `cp
 
 ## Install
 
-### Universal one-liner (recommended)
+### GitHub CLI (recommended)
 
-Installs into the cross-agent `~/.agents/skills/rmlint-deduplication` directory:
+Requires the GitHub CLI with the `skill` preview command (`gh skill`, tested with `gh 2.108+`):
+
+```sh
+# User scope — available in every project (universal path: ~/.agents/skills)
+gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent universal --scope user
+
+# Or pick a specific agent
+gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent claude-code --scope user
+gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent opencode --scope user
+
+# Project scope — inside the current git repository (default agent is github-copilot)
+gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication --agent claude-code --scope project
+
+# Pin a release, preview, update
+gh skill install camillanapoles/rmlint-deduplication rmlint-deduplication@v1.0.1 --agent universal --scope user
+gh skill preview camillanapoles/rmlint-deduplication rmlint-deduplication
+gh skill update --all
+```
+
+`gh skill install` resolves the latest tagged release, copies the skill folder from `skills/rmlint-deduplication/`, and injects source metadata for `gh skill update`. The repository is discovered through the standard `skills/*/SKILL.md` convention and the `agent-skills` topic. Run `gh skill install --help` for all supported `--agent` values and `--dir` for custom paths.
+
+### Fallback installer (multi-agent in one command, no `gh` needed)
+
+Our own POSIX installer (`sh`/`bash`/`zsh`) is still available for environments without `gh`, for installing into many agents at once, and for local checkouts. It installs into `~/.agents/skills/rmlint-deduplication` by default:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/camillanapoles/rmlint-deduplication/main/install.sh | sh
