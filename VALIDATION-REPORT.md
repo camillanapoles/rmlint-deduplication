@@ -23,7 +23,11 @@ A suíte cria fixtures temporários (removidos ao final) e exercita a skill de p
 | `skills/rmlint-deduplication/scripts/validate_git_diff.sh` | Diff Gate: valida mudanças rastreadas contra `baseline.diff` + `expected.tsv` |
 | `skills/rmlint-deduplication/scripts/verify_link_pairs.sh` | Verifica hardlink (inode) ou reflink (`rmlint --is-reflink`) por par duplicata→original |
 | `skills/rmlint-deduplication/agents/openai.yaml` | Metadados de interface no padrão da skill de referência |
+| `install.sh` | Instalador POSIX universal (`sh`, `bash`, `zsh`) com alvos por agente, projeto, `--all-detected`, `--dir`, `--update`, `--uninstall`, `--dry-run` e bootstrap remoto via pipe |
 | `tests/run-tests.sh` | Suíte de regressão executável (76 asserções) |
+| `tests/test-install.sh` | Suíte do instalador (53 asserções em sh/bash/zsh, alvos, update, uninstall, bootstrap remoto) |
+| `README.md` / `README.pt-BR.md` | Documentação de instalação, uso, segurança, portabilidade e desinstalação |
+| `.github/workflows/test.yml` | CI no GitHub Actions (sintaxe, instalador e suíte ao vivo com rmlint) |
 
 ## Validação dos 5 pilares
 
@@ -68,7 +72,22 @@ A suíte cria fixtures temporários (removidos ao final) e exercita a skill de p
 - O caminho de **sucesso** de reflink não pôde ser executado (fs sem suporte); foi testado o no-op (0 comandos emitidos + rejeição pelo verificador).
 - O restante (delete real, `-D`, modos A/B/C/D, interativo, `-p`, preview, JSON, git pré/pós, rollback e pós-limpeza `mv -vn`) foi executado ao vivo.
 
+## Publicação e instalador universal
+
+- **Repositório público:** <https://github.com/camillanapoles/rmlint-deduplication> (branch `main`, tópicos `agent-skills`, `rmlint`, `deduplication`, `claude-skills`, `codex-skills`, `opencode-skills`, `ai-agents`).
+- **Layout Agent Skills:** `skills/rmlint-deduplication/SKILL.md` (+ `references/`, `scripts/`, `agents/`), compatível com `skillshare`, cópia manual e instalador próprio.
+- **Instalação universal (sh/bash/zsh):**
+  ```sh
+  curl -fsSL https://raw.githubusercontent.com/camillanapoles/rmlint-deduplication/main/install.sh | sh
+  ```
+  Instala em `~/.agents/skills/rmlint-deduplication`. Opções: `--target claude,opencode,codex,cursor,gemini,copilot,windsurf,...`, `--project`, `--all-detected`, `--dir PATH`, `--update`, `--uninstall`, `--dry-run`.
+- **Testes do instalador:** `bash tests/test-install.sh` → `PASS=53 FAIL=0` (parse em `sh`/`bash`/`zsh`, instalação/update/uninstall em cada shell, mapeamento de alvos, dedupe de caminhos, projeto, `--dir`, `--all-detected`, bootstrap remoto via pipe, erros).
+- **Teste real de ponta a ponta:** `curl | sh` a partir da URL pública do GitHub instalou a árvore idêntica à do repositório em `~/.agents/skills`; `curl | sh -s -- --target claude,opencode` instalou nos dois alvos; `--uninstall` removeu sem tocar em arquivos vizinhos.
+- **CI:** workflow `tests` passou no GitHub Actions (`ubuntu-latest`, rmlint instalado via apt, jq, zsh, bash, git): sintaxe + instalador + suíte de 76 asserções.
+
 ## Como reinstalar/executar
 
-- Skill pronta em: `/data/data/com.termux/files/home/projetos/skill-creator/skills/rmlint-deduplication/`
-- Testes: `bash /data/data/com.termux/files/home/projetos/skill-creator/tests/run-tests.sh`
+- Repositório público: <https://github.com/camillanapoles/rmlint-deduplication>
+- Instalação local (checkout): `./install.sh` (ou `./install.sh --target claude,opencode`)
+- Remoto: `curl -fsSL https://raw.githubusercontent.com/camillanapoles/rmlint-deduplication/main/install.sh | sh`
+- Testes locais: `bash tests/run-tests.sh` e `bash tests/test-install.sh`
