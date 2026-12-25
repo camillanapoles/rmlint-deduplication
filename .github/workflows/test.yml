@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rmlint jq zsh bash findutils git
+
+      - name: Syntax checks
+        run: |
+          sh -n install.sh
+          bash -n install.sh
+          bash -n tests/run-tests.sh
+          bash -n tests/test-install.sh
+          bash -n skills/rmlint-deduplication/scripts/validate_git_diff.sh
+          bash -n skills/rmlint-deduplication/scripts/verify_link_pairs.sh
+
+      - name: Installer tests (sh, bash, zsh)
+        run: bash tests/test-install.sh
+
+      - name: Skill regression suite (live rmlint)
+        run: bash tests/run-tests.sh

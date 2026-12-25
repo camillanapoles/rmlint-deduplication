@@ -1,0 +1,5 @@
+interface:
+  display_name: "rmlint Deduplication"
+  short_description: "Safe rmlint duplicate detection, audit and deduplication with git gates"
+policy:
+  allow_implicit_invocation: true
